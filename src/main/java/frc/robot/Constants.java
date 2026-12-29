@@ -8,6 +8,9 @@ import static edu.wpi.first.units.Units.MetersPerSecond;
 import static edu.wpi.first.units.Units.RadiansPerSecond;
 import static edu.wpi.first.units.Units.RotationsPerSecond;
 
+import com.ctre.phoenix6.swerve.SwerveRequest;
+
+import edu.wpi.first.math.geometry.Rotation2d;
 import frc.robot.generated.TunerConstants;
 
 /**
@@ -24,10 +27,29 @@ import frc.robot.generated.TunerConstants;
  */
 public final class Constants {
   public static class OperatorConstants {
-    public static final int driverControllerPort = 0;
+    public static final int DRIVERCONTROLLERPORT = 0;
+  }
+
+  public static final class CommandSwerveDrivetrain {
+    public static final double SIMLOOPPERIOD = 0.004; // 4 ms
+
+     /* Blue alliance sees forward as 0 degrees (toward red alliance wall) */
+    public static final Rotation2d BLUEALLIANCEPERSPECTIVEROTATION = Rotation2d.kZero;
+
+    /* Red alliance sees forward as 180 degrees (toward blue alliance wall) */
+    public static final Rotation2d REDALLIANCEPERSPECTIVEROTATION = Rotation2d.k180deg;
+
+    /* Swerve requests to apply during SysId characterization */
+    public static final SwerveRequest.SysIdSwerveTranslation TRANSLATIONCHARACTERIZATION = new SwerveRequest.SysIdSwerveTranslation();
+    public static final SwerveRequest.SysIdSwerveSteerGains STEERCHARACTERIZATION = new SwerveRequest.SysIdSwerveSteerGains();
+    public static final SwerveRequest.SysIdSwerveRotation ROTATIONCHARACTERIZATION = new SwerveRequest.SysIdSwerveRotation();
+  
+  
   }
 
   public static final class DriveTrain {
+    
+
     public static final double MAX_SPEED = TunerConstants.kSpeedAt12Volts.in(MetersPerSecond); // kSpeedAt12Volts
                                                                                                      // desired
     // top speed
