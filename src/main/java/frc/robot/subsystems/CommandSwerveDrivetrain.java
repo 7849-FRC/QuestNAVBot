@@ -34,14 +34,18 @@ import frc.robot.generated.TunerConstants.TunerSwerveDrivetrain;
  * https://v6.docs.ctr-electronics.com/en/stable/docs/tuner/tuner-swerve/index.html
  */
 public class CommandSwerveDrivetrain extends TunerSwerveDrivetrain implements Subsystem {
+<<<<<<< HEAD
     private static final double kSimLoopPeriod = 0.004; // 4 ms
+=======
+    private static final double SimLoopPeriod = 0.004; // 4 ms
+>>>>>>> 84cd8a5c8e8b3616690e833d4c2c5c4389a7d35c
     private Notifier simNotifier = null;
     private double lastSimTime;
 
     /* Blue alliance sees forward as 0 degrees (toward red alliance wall) */
-    private static final Rotation2d kBlueAlliancePerspectiveRotation = Rotation2d.kZero;
+    private static final Rotation2d BlueAlliancePerspectiveRotation = Rotation2d.kZero;
     /* Red alliance sees forward as 180 degrees (toward blue alliance wall) */
-    private static final Rotation2d kRedAlliancePerspectiveRotation = Rotation2d.k180deg;
+    private static final Rotation2d RedAlliancePerspectiveRotation = Rotation2d.k180deg;
     /* Keep track if we've ever applied the operator perspective before or not */
     private boolean hasAppliedOperatorPerspective = false;
 
@@ -67,6 +71,10 @@ public class CommandSwerveDrivetrain extends TunerSwerveDrivetrain implements Su
     );
 
     /* SysId routine for characterizing steer. This is used to find PID gains for the steer motors. */
+<<<<<<< HEAD
+=======
+    @SuppressWarnings("unused")
+>>>>>>> 84cd8a5c8e8b3616690e833d4c2c5c4389a7d35c
     private final SysIdRoutine sysIdRoutineSteer = new SysIdRoutine(
         new SysIdRoutine.Config(
             null,        // Use default ramp rate (1 V/s)
@@ -233,8 +241,8 @@ public class CommandSwerveDrivetrain extends TunerSwerveDrivetrain implements Su
             DriverStation.getAlliance().ifPresent(allianceColor -> {
                 setOperatorPerspectiveForward(
                     allianceColor == Alliance.Red
-                        ? kRedAlliancePerspectiveRotation
-                        : kBlueAlliancePerspectiveRotation
+                        ? RedAlliancePerspectiveRotation
+                        : BlueAlliancePerspectiveRotation
                 );
                 hasAppliedOperatorPerspective = true;
             });
@@ -253,7 +261,11 @@ public class CommandSwerveDrivetrain extends TunerSwerveDrivetrain implements Su
             /* use the measured time delta, get battery voltage from WPILib */
             updateSimState(deltaTime, RobotController.getBatteryVoltage());
         });
+<<<<<<< HEAD
         simNotifier.startPeriodic(kSimLoopPeriod);
+=======
+        simNotifier.startPeriodic(SimLoopPeriod);
+>>>>>>> 84cd8a5c8e8b3616690e833d4c2c5c4389a7d35c
     }
 
     /**
