@@ -34,11 +34,7 @@ import frc.robot.generated.TunerConstants.TunerSwerveDrivetrain;
  * https://v6.docs.ctr-electronics.com/en/stable/docs/tuner/tuner-swerve/index.html
  */
 public class CommandSwerveDrivetrain extends TunerSwerveDrivetrain implements Subsystem {
-<<<<<<< HEAD
-    private static final double kSimLoopPeriod = 0.004; // 4 ms
-=======
     private static final double SimLoopPeriod = 0.004; // 4 ms
->>>>>>> 84cd8a5c8e8b3616690e833d4c2c5c4389a7d35c
     private Notifier simNotifier = null;
     private double lastSimTime;
 
@@ -71,10 +67,7 @@ public class CommandSwerveDrivetrain extends TunerSwerveDrivetrain implements Su
     );
 
     /* SysId routine for characterizing steer. This is used to find PID gains for the steer motors. */
-<<<<<<< HEAD
-=======
     @SuppressWarnings("unused")
->>>>>>> 84cd8a5c8e8b3616690e833d4c2c5c4389a7d35c
     private final SysIdRoutine sysIdRoutineSteer = new SysIdRoutine(
         new SysIdRoutine.Config(
             null,        // Use default ramp rate (1 V/s)
@@ -261,11 +254,7 @@ public class CommandSwerveDrivetrain extends TunerSwerveDrivetrain implements Su
             /* use the measured time delta, get battery voltage from WPILib */
             updateSimState(deltaTime, RobotController.getBatteryVoltage());
         });
-<<<<<<< HEAD
-        simNotifier.startPeriodic(kSimLoopPeriod);
-=======
         simNotifier.startPeriodic(SimLoopPeriod);
->>>>>>> 84cd8a5c8e8b3616690e833d4c2c5c4389a7d35c
     }
 
     /**
