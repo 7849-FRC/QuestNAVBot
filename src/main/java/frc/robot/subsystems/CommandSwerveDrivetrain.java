@@ -34,21 +34,15 @@ import frc.robot.generated.TunerConstants.TunerSwerveDrivetrain;
  * https://v6.docs.ctr-electronics.com/en/stable/docs/tuner/tuner-swerve/index.html
  */
 public class CommandSwerveDrivetrain extends TunerSwerveDrivetrain implements Subsystem {
-    private static final double SimLoopPeriod = 0.004; // 4 ms
     private Notifier simNotifier = null;
     private double lastSimTime;
 
     /* Blue alliance sees forward as 0 degrees (toward red alliance wall) */
-    private static final Rotation2d BlueAlliancePerspectiveRotation = Rotation2d.kZero;
+    private static final Rotation2d BLUEALLIANCEPERSPECTIVEROTATION = Rotation2d.kZero;
     /* Red alliance sees forward as 180 degrees (toward blue alliance wall) */
-    private static final Rotation2d RedAlliancePerspectiveRotation = Rotation2d.k180deg;
+    private static final Rotation2d REDALLIANCEPERSPECTIVEROTATION = Rotation2d.k180deg;
     /* Keep track if we've ever applied the operator perspective before or not */
     private boolean hasAppliedOperatorPerspective = false;
-
-    /* Swerve requests to apply during SysId characterization */
-    private final SwerveRequest.SysIdSwerveTranslation translationCharacterization = new SwerveRequest.SysIdSwerveTranslation();
-    private final SwerveRequest.SysIdSwerveSteerGains steerCharacterization = new SwerveRequest.SysIdSwerveSteerGains();
-    private final SwerveRequest.SysIdSwerveRotation rotationCharacterization = new SwerveRequest.SysIdSwerveRotation();
 
     /* SysId routine for characterizing translation. This is used to find PID gains for the drive motors. */
     private final SysIdRoutine sysIdRoutineTranslation = new SysIdRoutine(
@@ -60,7 +54,7 @@ public class CommandSwerveDrivetrain extends TunerSwerveDrivetrain implements Su
             state -> SignalLogger.writeString("SysIdTranslation_State", state.toString())
         ),
         new SysIdRoutine.Mechanism(
-            output -> setControl(translationCharacterization.withVolts(output)),
+            output -> setControl(Constants.CommandSwerveDrivetrainConstants.TRANSLATIONCHARACTERIZATION.withVolts(output)),
             null,
             this
         )
@@ -77,7 +71,7 @@ public class CommandSwerveDrivetrain extends TunerSwerveDrivetrain implements Su
             state -> SignalLogger.writeString("SysIdSteer_State", state.toString())
         ),
         new SysIdRoutine.Mechanism(
-            volts -> setControl(steerCharacterization.withVolts(volts)),
+            volts -> setControl(Constants.CommandSwerveDrivetrainConstants.STEERCHARACTERIZATION.withVolts(volts)),
             null,
             this
         )
@@ -101,7 +95,7 @@ public class CommandSwerveDrivetrain extends TunerSwerveDrivetrain implements Su
         new SysIdRoutine.Mechanism(
             output -> {
                 /* output is actually radians per second, but SysId only supports "volts" */
-                setControl(rotationCharacterization.withRotationalRate(output.in(Volts)));
+                setControl(Constants.CommandSwerveDrivetrainConstants.ROTATIONCHARACTERIZATION.withRotationalRate(output.in(Volts)));
                 /* also log the requested output for SysId */
                 SignalLogger.writeDouble("Rotational_Rate", output.in(Volts));
             },
@@ -234,8 +228,8 @@ public class CommandSwerveDrivetrain extends TunerSwerveDrivetrain implements Su
             DriverStation.getAlliance().ifPresent(allianceColor -> {
                 setOperatorPerspectiveForward(
                     allianceColor == Alliance.Red
-                        ? RedAlliancePerspectiveRotation
-                        : BlueAlliancePerspectiveRotation
+                        ? Constants.CommandSwerveDrivetrainConstants.REDALLIANCEPERSPECTIVEROTATION
+                        : Constants.CommandSwerveDrivetrainConstants.BLUEALLIANCEPERSPECTIVEROTATION
                 );
                 hasAppliedOperatorPerspective = true;
             });
@@ -254,7 +248,7 @@ public class CommandSwerveDrivetrain extends TunerSwerveDrivetrain implements Su
             /* use the measured time delta, get battery voltage from WPILib */
             updateSimState(deltaTime, RobotController.getBatteryVoltage());
         });
-        simNotifier.startPeriodic(SimLoopPeriod);
+        simNotifier.startPeriodic(Constants.CommandSwerveDrivetrainConstants.SIMLOOPPERIOD);
     }
 
     /**

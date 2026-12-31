@@ -30,7 +30,7 @@ public final class Constants {
     public static final int DRIVERCONTROLLERPORT = 0;
   }
 
-  public static final class CommandSwerveDrivetrain {
+  public static final class CommandSwerveDrivetrainConstants {
     public static final double SIMLOOPPERIOD = 0.004; // 4 ms
 
      /* Blue alliance sees forward as 0 degrees (toward red alliance wall) */
