@@ -21,13 +21,13 @@
       },
       "prevControl": {
         "x": -0.2972496071802526,
-        "y": 1.3118783196555541
+        "y": 1.3118783196555543
       },
       "nextControl": {
         "x": 3.7021411734453125,
         "y": 1.381687945404688
       },
-      "isLocked": false,
+      "isLocked": true,
       "linkedName": null
     },
     {
@@ -43,7 +43,7 @@
         "x": 4.806144578313253,
         "y": 7.00733734939759
       },
-      "isLocked": false,
+      "isLocked": true,
       "linkedName": null
     },
     {
@@ -59,7 +59,7 @@
         "x": 5.876479857898819,
         "y": 1.3949619184803617
       },
-      "isLocked": false,
+      "isLocked": true,
       "linkedName": null
     },
     {
@@ -75,7 +75,7 @@
         "x": 8.11724096385542,
         "y": 1.3467831325301212
       },
-      "isLocked": false,
+      "isLocked": true,
       "linkedName": null
     },
     {
@@ -91,7 +91,7 @@
         "x": 4.117240963855421,
         "y": 7.00733734939759
       },
-      "isLocked": false,
+      "isLocked": true,
       "linkedName": null
     },
     {
@@ -104,11 +104,32 @@
         "y": 7.412
       },
       "nextControl": null,
-      "isLocked": false,
+      "isLocked": true,
       "linkedName": null
     }
   ],
-  "rotationTargets": [],
+  "rotationTargets": [
+    {
+      "waypointRelativePos": 1,
+      "rotationDegrees": -90.0
+    },
+    {
+      "waypointRelativePos": 2.0,
+      "rotationDegrees": 90.0
+    },
+    {
+      "waypointRelativePos": 3.0,
+      "rotationDegrees": -90.0
+    },
+    {
+      "waypointRelativePos": 4.004409448818903,
+      "rotationDegrees": 0.0
+    },
+    {
+      "waypointRelativePos": 5.0,
+      "rotationDegrees": 180.0
+    }
+  ],
   "constraintZones": [],
   "pointTowardsZones": [],
   "eventMarkers": [],
